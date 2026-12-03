@@ -21,7 +21,7 @@ CSS
 1. Клонировать репозиторий
 
 git clone https://github.com/dzhama1ka/blog.git
-cd my_blog
+cd blog
 
 2. Создать виртуальное окружение
 
