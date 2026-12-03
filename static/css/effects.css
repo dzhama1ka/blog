@@ -1,0 +1,457 @@
+
+/* ========================================
+   ON REPEAT — Motion & Visual Effects
+   ======================================== */
+
+
+/* ===== Плавное появление элементов ===== */
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        translate: 0 18px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+.hero {
+    animation: reveal 0.7s ease-out backwards;
+}
+
+.album-card,
+.stat-card,
+.guestbook-form,
+.guestbook-entries,
+.rating-guide,
+.album-review {
+    animation: reveal 0.6s ease-out backwards;
+}
+
+.album-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.album-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.album-card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+
+/* ========================================
+   Объёмные карточки альбомов
+   ======================================== */
+
+.album-card {
+    --rotate-x: 0deg;
+    --rotate-y: 0deg;
+    --mouse-x: 50%;
+    --mouse-y: 50%;
+
+    position: relative;
+    isolation: isolate;
+
+    transform: perspective(1000px)
+               rotateX(0deg)
+               rotateY(0deg);
+
+    transition:
+        transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.album-card:hover {
+    transform: none;
+}
+
+
+/* ===== Переливающееся свечение ===== */
+
+.album-card::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border-radius: inherit;
+    z-index: -1;
+    pointer-events: none;
+
+    opacity: 0;
+
+    box-shadow:
+        0 18px 35px rgba(170, 255, 70, 0.3),
+        0 0 25px rgba(218, 250, 146, 0.15);
+
+    transition: opacity 0.4s ease;
+}
+
+@keyframes greenGlow {
+    0%, 100% {
+        box-shadow:
+            0 18px 35px rgba(170, 255, 70, 0.3),
+            0 0 25px rgba(218, 250, 146, 0.15);
+    }
+
+    50% {
+        box-shadow:
+            0 25px 55px rgba(95, 255, 130, 0.4),
+            0 0 35px rgba(170, 255, 70, 0.25);
+    }
+}
+
+
+/* ===== Свет, следующий за мышью ===== */
+
+.album-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+
+    background: radial-gradient(
+        circle at var(--mouse-x) var(--mouse-y),
+        rgba(218, 250, 146, 0.16),
+        transparent 60%
+    );
+
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+
+/* ===== Эффекты на компьютерах с мышью ===== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .album-card:hover {
+        z-index: 5;
+
+        transform:
+            perspective(1000px)
+            translateY(-10px)
+            scale(1.025)
+            rotateX(var(--rotate-x))
+            rotateY(var(--rotate-y));
+
+        border-color: var(--accent);
+
+        transition:
+            transform 0.15s ease-out,
+            border-color 0.3s ease;
+    }
+
+    .album-card:hover::before {
+        opacity: 1;
+        animation: greenGlow 2.5s ease-in-out infinite;
+    }
+
+    .album-card:hover::after {
+        opacity: 1;
+    }
+
+}
+
+
+/* ========================================
+   Анимация обложек
+   ======================================== */
+
+.album-cover {
+    transition:
+        filter 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.album-card:hover .album-cover {
+    filter: brightness(1.06) saturate(1.12);
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+
+/* ========================================
+   Кнопки с эффектом светового блика
+   ======================================== */
+
+.button {
+    position: relative;
+    overflow: hidden;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.button::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255, 255, 255, 0.55),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+    pointer-events: none;
+
+    transition: left 0.6s ease;
+}
+
+.button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 25px rgba(218, 250, 146, 0.25);
+}
+
+.button:hover::after {
+    left: 150%;
+}
+
+.button:active {
+    transform: scale(0.97);
+}
+
+
+/* ========================================
+   Анимированная навигация
+   ======================================== */
+
+nav a {
+    position: relative;
+    padding: 5px 0;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background: var(--accent);
+    box-shadow: 0 0 8px rgba(218, 250, 146, 0.5);
+
+    transform: scaleX(0);
+    transform-origin: left;
+
+    transition: transform 0.3s ease;
+}
+
+nav a:hover::after,
+nav a:focus-visible::after {
+    transform: scaleX(1);
+}
+
+.logo {
+    transition: text-shadow 0.3s ease;
+}
+
+.logo:hover {
+    text-shadow: 0 0 20px rgba(218, 250, 146, 0.55);
+}
+
+
+/* ========================================
+   Карточки статистики
+   ======================================== */
+
+.stat-card {
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+
+    box-shadow:
+        0 8px 30px rgba(218, 250, 146, 0.08);
+}
+
+.stat-value,
+.best-album-rating {
+    text-shadow: 0 0 20px rgba(218, 250, 146, 0.12);
+}
+
+
+/* ========================================
+   Музыкальная коллекция
+   ======================================== */
+
+.table-album img {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.album-row:hover .table-album img {
+    transform: scale(1.1);
+
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.album-row:hover td:first-child {
+    color: var(--accent);
+}
+
+.album-row td {
+    transition: color 0.2s ease;
+}
+
+.sort-header span {
+    transition: transform 0.2s ease;
+}
+
+.sort-header:hover span {
+    transform: scale(1.2);
+}
+
+
+/* ========================================
+   Гостевая книга
+   ======================================== */
+
+.guestbook-entry {
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.guestbook-entry:hover {
+    transform: translateY(-3px);
+    border-color: #53633c;
+
+    box-shadow:
+        0 8px 25px rgba(218, 250, 146, 0.06);
+}
+
+.entry-avatar {
+    transition:
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+.guestbook-entry:hover .entry-avatar {
+    transform: scale(1.08);
+
+    box-shadow:
+        0 0 15px rgba(218, 250, 146, 0.2);
+}
+
+
+/* ========================================
+   Выделение текста
+   ======================================== */
+
+::selection {
+    background: var(--accent);
+    color: var(--background);
+}
+
+
+/* ========================================
+   Доступность: уменьшение анимации
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .album-card:hover,
+    .stat-card:hover,
+    .guestbook-entry:hover,
+    .album-row:hover .table-album img,
+    .guestbook-entry:hover .entry-avatar,
+    .button:hover,
+    .button:active {
+        transform: none;
+    }
+
+}
+/* ========================================
+   Aurora — динамический фон
+   ======================================== */
+
+body {
+    isolation: isolate;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(
+            ellipse at 20% 30%,
+            rgba(120, 200, 60, 0.13),
+            transparent 25%
+        ),
+        radial-gradient(
+            ellipse at 80% 70%,
+            rgba(30, 160, 100, 0.12),
+            transparent 25%
+        ),
+        radial-gradient(
+            ellipse at 50% 50%,
+            rgba(218, 250, 146, 0.07),
+            transparent 30%
+        );
+
+    background-size: 180% 180%;
+    background-repeat: no-repeat;
+
+    animation: auroraFlow 18s ease-in-out infinite;
+}
+
+@keyframes auroraFlow {
+    0%, 100% {
+        background-position:
+            0% 20%,
+            100% 80%,
+            50% 50%;
+    }
+
+    33% {
+        background-position:
+            80% 70%,
+            20% 10%,
+            90% 30%;
+    }
+
+    66% {
+        background-position:
+            30% 100%,
+            70% 30%,
+            10% 80%;
+    }
+}

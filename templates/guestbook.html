@@ -1,0 +1,126 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Гостевая книга — ON REPEAT{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <span class="eyebrow">Поговорим о музыке</span>
+
+    <h1>Гостевая книга.</h1>
+
+    <p>
+        Делитесь впечатлениями, рекомендуйте музыку
+        и рассказывайте о своих музыкальных открытиях.
+    </p>
+</section>
+
+
+<div class="guestbook-layout">
+
+    <!-- Форма отправки отзыва -->
+
+    <section class="guestbook-form">
+
+        <span class="eyebrow">Оставьте отзыв/рекомендацию</span>
+
+        <h2>Оставить отзыв</h2>
+
+        {% for message in messages %}
+            <div class="success-message" role="status">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            {% for field in form %}
+
+                <div class="form-field">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.errors %}
+                        <div class="field-errors">
+                            {{ field.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit" class="button">
+                Отправить отзыв →
+            </button>
+
+        </form>
+
+        <p class="form-note">
+            Отзыв появится после проверки администратором.
+            Ваше имя будет видно посетителям сайта.
+            Email не публикуется.
+        </p>
+
+    </section>
+
+
+    <!-- Опубликованные отзывы -->
+
+    <section class="guestbook-entries">
+
+        <span class="eyebrow">Сообщество</span>
+
+        <h2>Отзывы читателей</h2>
+
+        {% for entry in entries %}
+
+            <article class="guestbook-entry">
+
+                <div class="entry-header">
+
+                    <div class="entry-avatar">
+                        {{ entry.full_name|first|upper }}
+                    </div>
+
+                    <div>
+                        <strong>{{ entry.full_name }}</strong>
+
+                        <span class="entry-label">
+                            Читатель ON REPEAT
+                        </span>
+                    </div>
+
+                </div>
+
+                <p class="entry-text">{{ entry.text }}</p>
+
+            </article>
+
+        {% empty %}
+
+            <div class="guestbook-empty">
+                <h3>Здесь пока тихо.</h3>
+
+                <p>
+                    Станьте первым, кто поделится
+                    своими музыкальными впечатлениями.
+                </p>
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+</div>
+
+{% endblock %}

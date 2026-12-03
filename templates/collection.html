@@ -1,56 +1,177 @@
-{% extends 'base.html' %}
 
-{% load static %}
+{% extends 'base.html' %}
+{% load static l10n %}
 
 {% block title %}Коллекция — ON REPEAT{% endblock %}
 
 {% block content %}
 
 <section class="hero">
-    <span class="eyebrow">The listening archive</span>
-
+    <span class="eyebrow">Архив прослушанного</span>
     <h1>Музыкальная коллекция</h1>
-
     <p>Всё, что было услышано и оценено.</p>
-
-    <p>Всего альбомов: {{ album_count }}</p>
 </section>
+
+
+<!-- Статистика коллекции -->
+
+<section class="collection-stats">
+
+    <div class="stat-card">
+        <span class="stat-label">Всего альбомов</span>
+        <span class="stat-value">{{ stats.total }}</span>
+    </div>
+
+    <div class="stat-card">
+        <span class="stat-label">Лучший альбом</span>
+
+        {% if best_album %}
+
+            <a class="best-album"
+               href="{% url 'post_detail' best_album.slug %}">
+
+                <img src="{% static best_album.cover %}"
+                     alt="{{ best_album.title }}">
+
+                <div class="best-album-info">
+                    <strong>{{ best_album.title }}</strong>
+                    <span>{{ best_album.artist }}</span>
+
+                    <div class="best-album-rating">
+                        {{ best_album.rating|floatformat:1 }} / 10
+                    </div>
+                </div>
+
+            </a>
+
+        {% else %}
+            <p>Коллекция пока пуста.</p>
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<!-- Динамический поиск -->
+
+<div class="collection-search">
+    <input type="search"
+           id="album-search"
+           aria-label="Поиск альбома или исполнителя"
+           placeholder="Найти альбом или исполнителя...">
+</div>
+
+<p class="results-info" aria-live="polite">
+    Найдено: <span id="results-count">{{ stats.total }}</span>
+    из {{ stats.total }}
+</p>
+
+
+<!-- Таблица альбомов -->
 
 <section class="collection">
 
-    <table class="collection-table">
+    <table class="collection-table" id="album-table">
+
         <thead>
             <tr>
-                <th>Альбом</th>
-                <th>Исполнитель</th>
-                <th>Жанр</th>
-                <th>Год</th>
-                <th>Оценка</th>
+
+                <th scope="col">
+                    <button class="sort-header" data-column="0">
+                        Альбом <span>↕</span>
+                    </button>
+                </th>
+
+                <th scope="col">
+                    <button class="sort-header" data-column="1">
+                        Исполнитель <span>↕</span>
+                    </button>
+                </th>
+
+                <th scope="col">
+                    <button class="sort-header" data-column="2">
+                        Жанр <span>↕</span>
+                    </button>
+                </th>
+
+                <th scope="col">
+                    <button class="sort-header" data-column="3">
+                        Год <span>↕</span>
+                    </button>
+                </th>
+
+                <th scope="col" aria-sort="descending">
+                    <button class="sort-header active" data-column="4">
+                        Оценка <span>↓</span>
+                    </button>
+                </th>
+
             </tr>
         </thead>
 
         <tbody>
+
             {% for album in albums %}
-            <tr>
-                <td>
-                <a class="table-album"
-                   href="{% url 'post_detail' album.slug %}">
 
-                    <img src="{% static album.cover %}"
-                         alt="{{ album.title }}">
+            <tr class="album-row">
 
-                    <span>{{ album.title }}</span>
-                </a>
-            </td>
+                <td data-sort="{{ album.title }}">
+
+                    <a class="table-album"
+                       href="{% url 'post_detail' album.slug %}">
+
+                        <img src="{% static album.cover %}"
+                             alt="{{ album.title }}">
+
+                        <span>
+                            {{ album.title }}
+
+                            {% if album.is_favorite %}
+                                <span class="favorite-star">★</span>
+                            {% endif %}
+                        </span>
+
+                    </a>
+
+                </td>
+
+                <td data-sort="{{ album.artist }}">
+                    {{ album.artist }}
+                </td>
+
+                <td data-sort="{{ album.genre }}">
+                    {{ album.genre }}
+                </td>
+
+                <td data-sort="{{ album.year|unlocalize }}">
+                    {{ album.year }}
+                </td>
+
+                <td data-sort="{{ album.rating|unlocalize }}">
+                    {{ album.rating|floatformat:1 }}
+                </td>
+
             </tr>
-            {% empty %}
-            <tr>
-                <td colspan="5">Коллекция пока пуста.</td>
-            </tr>
+
             {% endfor %}
+
+            <tr id="empty-results"
+                {% if stats.total %}hidden{% endif %}>
+
+                <td colspan="5" class="empty-state">
+                    Альбомы не найдены.
+                </td>
+
+            </tr>
+
         </tbody>
+
     </table>
 
 </section>
+
+
+<script src="{% static 'js/collection.js' %}" defer></script>
 
 {% endblock %}

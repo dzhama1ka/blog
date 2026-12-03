@@ -1,0 +1,87 @@
+[
+{
+  "model": "blog_app.album",
+  "pk": 1,
+  "fields": {
+    "title": "Blonde",
+    "artist": "Frank Ocean",
+    "slug": "blonde",
+    "genre": "Alternative R&B",
+    "year": 2016,
+    "rating": "9.5",
+    "review": "Музыка, которая ощущается как воспоминание. Интимное звучание, необычная структура и невероятная атмосфера.",
+    "tracks": "Nights\nIvy\nPink + White",
+    "cover": "images/blonde.jpg",
+    "listened_at": null,
+    "is_favorite": false
+  }
+},
+{
+  "model": "blog_app.album",
+  "pk": 2,
+  "fields": {
+    "title": "Dummy",
+    "artist": "Portishead",
+    "slug": "dummy",
+    "genre": "Trip-hop",
+    "year": 1994,
+    "rating": "9.2",
+    "review": "Меланхоличный и атмосферный альбом. Идеальный саундтрек для ночного города.",
+    "tracks": "Roads\nGlory Box\nSour Times",
+    "cover": "images/dummy.jpg",
+    "listened_at": null,
+    "is_favorite": false
+  }
+},
+{
+  "model": "blog_app.album",
+  "pk": 3,
+  "fields": {
+    "title": "In Rainbows",
+    "artist": "Radiohead",
+    "slug": "in-rainbows",
+    "genre": "Alternative Rock",
+    "year": 2007,
+    "rating": "9.4",
+    "review": "Удивительное сочетание сложных аранжировок и эмоциональной простоты. С каждым прослушиванием открывается заново.",
+    "tracks": "Nude\nWeird Fishes/Arpeggi\nReckoner",
+    "cover": "images/in-rainbows.jpg",
+    "listened_at": null,
+    "is_favorite": false
+  }
+},
+{
+  "model": "blog_app.album",
+  "pk": 4,
+  "fields": {
+    "title": "Mezzanine",
+    "artist": "Massive Attack",
+    "slug": "massive-attack-mezzanine",
+    "genre": "Trip-hop",
+    "year": 1998,
+    "rating": "9.4",
+    "review": "Мрачный, атмосферный и многослойный альбом.",
+    "tracks": "Angel, Teardrop\r\nDissolved Girl",
+    "cover": "images/mezzanine.jpg",
+    "listened_at": null,
+    "is_favorite": false
+  }
+},
+{
+  "model": "blog_app.album",
+  "pk": 5,
+  "fields": {
+    "title": "Discovery",
+    "artist": "Daft Punk",
+    "slug": "daft-punk-discovery",
+    "genre": "Electro-pop",
+    "year": 2001,
+    "rating": "9.4",
+    "review": "Круто",
+    "tracks": "Robot Rock",
+    "cover": "images/discovery.jpg",
+    "listened_at": null,
+    "is_favorite": false
+  }
+}
+]

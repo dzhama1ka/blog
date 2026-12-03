@@ -1,5 +1,7 @@
 
-/* ===== Основные настройки ===== */
+/* ========================================
+   ON REPEAT — Основные настройки
+   ======================================== */
 
 :root {
     --background: #141414;
@@ -60,7 +62,17 @@ main {
     padding-bottom: 80px;
 }
 
-/* ===== Шапка и навигация ===== */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+
+/* ========================================
+   Шапка и навигация
+   ======================================== */
 
 header {
     border-bottom: 1px solid var(--border);
@@ -95,7 +107,10 @@ nav a:hover {
     color: var(--accent);
 }
 
-/* ===== Главный экран ===== */
+
+/* ========================================
+   Главный экран
+   ======================================== */
 
 .hero {
     padding: 80px 0 60px;
@@ -129,10 +144,13 @@ nav a:hover {
     display: inline-block;
     background: var(--accent);
     color: var(--background);
+    font-family: inherit;
     font-size: 14px;
     font-weight: bold;
     padding: 13px 22px;
+    border: none;
     border-radius: 6px;
+    cursor: pointer;
     transition: background 0.2s;
 }
 
@@ -141,7 +159,10 @@ nav a:hover {
     color: var(--background);
 }
 
-/* ===== Карточки альбомов ===== */
+
+/* ========================================
+   Карточки альбомов на главной
+   ======================================== */
 
 .latest > h2 {
     font-size: 30px;
@@ -199,12 +220,19 @@ nav a:hover {
     letter-spacing: -1px;
 }
 
-/* ===== Страница рецензии ===== */
+
+/* ========================================
+   Страница рецензии
+   ======================================== */
 
 main > a {
     display: inline-block;
     color: var(--muted);
     margin-top: 35px;
+}
+
+main > a:hover {
+    color: var(--accent);
 }
 
 .album-review {
@@ -245,6 +273,7 @@ main > a {
 
 .album-review section p {
     font-size: 18px;
+    white-space: pre-line;
 }
 
 .album-review ol {
@@ -260,7 +289,129 @@ main > a {
     color: var(--accent);
 }
 
-/* ===== Музыкальная коллекция ===== */
+
+/* ========================================
+   Статистика музыкальной коллекции
+   ======================================== */
+
+.collection-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    min-height: 190px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.stat-value {
+    color: var(--accent);
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -2px;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+
+/* ========================================
+   Лучший альбом коллекции
+   ======================================== */
+
+.best-album {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.best-album img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.best-album-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.best-album-info strong {
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+.best-album-info > span {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.best-album-rating {
+    color: var(--accent);
+    font-size: 24px;
+    font-weight: bold;
+}
+
+
+/* ========================================
+   Динамический поиск
+   ======================================== */
+
+.collection-search {
+    margin-bottom: 20px;
+}
+
+.collection-search input {
+    width: 100%;
+    padding: 16px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    color-scheme: dark;
+    transition: border-color 0.2s;
+}
+
+.collection-search input:focus {
+    outline: 1px solid var(--accent);
+    outline-offset: 0;
+    border-color: var(--accent);
+}
+
+.collection-search input::placeholder {
+    color: var(--muted);
+}
+
+.results-info {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 20px 0;
+}
+
+
+/* ========================================
+   Таблица музыкальной коллекции
+   ======================================== */
 
 .collection {
     overflow-x: auto;
@@ -288,6 +439,10 @@ main > a {
     font-size: 14px;
 }
 
+.collection-table tbody tr {
+    transition: background 0.2s;
+}
+
 .collection-table tbody tr:hover {
     background: var(--surface);
 }
@@ -313,7 +468,63 @@ main > a {
     flex-shrink: 0;
 }
 
-/* ===== Система оценивания ===== */
+.favorite-star {
+    color: var(--accent);
+    font-size: 14px;
+    margin-left: 5px;
+}
+
+
+/* ========================================
+   Сортировка по столбцам
+   ======================================== */
+
+.sort-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font: inherit;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s;
+}
+
+.sort-header:hover,
+.sort-header.active {
+    color: var(--accent);
+}
+
+.sort-header span {
+    font-size: 14px;
+}
+
+
+/* ========================================
+   Отсутствие результатов поиска
+   ======================================== */
+
+.collection-table td.empty-state {
+    color: var(--muted);
+    text-align: center;
+    font-size: 15px;
+    font-weight: normal;
+    padding: 45px 20px;
+}
+
+.collection-table tr[hidden] {
+    display: none;
+}
+
+
+/* ========================================
+   Страница о блоге и система оценивания
+   ======================================== */
 
 .rating-guide {
     background: var(--surface);
@@ -338,7 +549,10 @@ main > a {
     border-bottom: none;
 }
 
-/* ===== Подвал ===== */
+
+/* ========================================
+   Подвал сайта
+   ======================================== */
 
 footer {
     border-top: 1px solid var(--border);
@@ -353,15 +567,35 @@ footer .container {
     gap: 12px;
 }
 
-/* ===== Адаптация под разные экраны ===== */
+
+/* ========================================
+   Планшеты
+   ======================================== */
 
 @media (max-width: 900px) {
+
     .album-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .best-album {
+        gap: 15px;
+    }
+
+    .best-album img {
+        width: 75px;
+        height: 75px;
+    }
+
 }
 
+
+/* ========================================
+   Мобильные устройства
+   ======================================== */
+
 @media (max-width: 600px) {
+
     .header-inner {
         flex-direction: column;
         align-items: flex-start;
@@ -382,6 +616,10 @@ footer .container {
         letter-spacing: -1.5px;
     }
 
+    .hero p {
+        font-size: 16px;
+    }
+
     .album-grid {
         grid-template-columns: 1fr;
     }
@@ -391,7 +629,281 @@ footer .container {
         max-width: 340px;
     }
 
+    .collection-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .stat-card {
+        min-height: auto;
+        padding: 20px;
+    }
+
+    .stat-value {
+        font-size: 44px;
+    }
+
+    .best-album img {
+        width: 70px;
+        height: 70px;
+    }
+
+    .best-album-info strong {
+        font-size: 18px;
+    }
+
+    .best-album-rating {
+        font-size: 22px;
+    }
+
     .rating-guide {
         padding: 20px;
     }
+
+    .collection-table th,
+    .collection-table td {
+        padding: 12px;
+    }
+
+    main {
+        padding-bottom: 50px;
+    }
+
+}
+
+/* ========================================
+   Гостевая книга
+   ======================================== */
+
+.guestbook-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 35px;
+    align-items: start;
+}
+
+.guestbook-form {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 30px;
+}
+
+.guestbook-form h2,
+.guestbook-entries h2 {
+    font-size: 28px;
+    margin: 15px 0 30px;
+}
+
+
+/* ===== Поля формы ===== */
+
+.form-field {
+    margin-bottom: 20px;
+}
+
+.form-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.form-field input,
+.form-field textarea {
+    display: block;
+    width: 100%;
+    padding: 14px 16px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+    outline: 1px solid var(--accent);
+    outline-offset: 0;
+    border-color: var(--accent);
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+    color: var(--muted);
+}
+
+.form-field textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+.guestbook-form .button {
+    width: 100%;
+    text-align: center;
+}
+
+.form-note {
+    font-size: 12px;
+    margin: 18px 0 0;
+}
+
+
+/* ===== Сообщения и ошибки ===== */
+
+.success-message {
+    background: rgba(218, 250, 146, 0.08);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.errorlist {
+    color: #ff9292;
+    padding-left: 20px;
+    font-size: 13px;
+}
+
+
+/* ===== Опубликованные отзывы ===== */
+
+.guestbook-entry {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 16px;
+}
+
+.entry-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.entry-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: rgba(218, 250, 146, 0.1);
+    color: var(--accent);
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.entry-header strong {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.entry-label {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.entry-text {
+    margin: 20px 0 0;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.guestbook-empty {
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    padding: 35px;
+    text-align: center;
+}
+
+.guestbook-empty h3 {
+    margin-top: 0;
+}
+
+.guestbook-empty p {
+    margin-bottom: 0;
+}
+
+
+/* ===== Адаптивность гостевой книги ===== */
+
+@media (max-width: 900px) {
+
+    .guestbook-layout {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .guestbook-form,
+    .guestbook-entry,
+    .guestbook-empty {
+        padding: 20px;
+    }
+
+}
+/* ========================================
+   ON REPEAT — Typography
+   ======================================== */
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+}
+
+h1, h2, h3, h4 {
+    font-family: Helvetica, 'Helvetica Neue',
+                 'Arial Black', Arial, sans-serif;
+    font-weight: 900;
+}
+
+.logo {
+    font-family: Helvetica, 'Helvetica Neue',
+                 'Arial Black', Arial, sans-serif;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+}
+
+.logo-dot {
+    margin-left: 1px;
+}
+
+.hero h1 {
+    font-weight: 900;
+    letter-spacing: -0.045em;
+}
+
+nav a {
+    font-weight: 500;
+}
+
+.eyebrow {
+    font-weight: 600;
+}
+
+.rating,
+.stat-value,
+.best-album-rating {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+button,
+input,
+textarea {
+    font-family: inherit;
 }

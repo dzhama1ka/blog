@@ -14,4 +14,6 @@ urlpatterns = [
     path('post/', views.post, name='post'),
 
     path('post/<slug:slug>/', views.post, name='post_detail'),
+
+    path('guestbook/', views.guestbook, name='guestbook'),
 ]

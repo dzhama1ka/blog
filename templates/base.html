@@ -2,23 +2,33 @@
 {% load static %}
 <html lang="ru">
 <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>{% block title %}ON REPEAT{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/effects.css' %}">
 </head>
 <body>
 
     <header>
         <div class="container header-inner">
             <a class="logo" href="{% url 'home' %}">
-                ON REPEAT.
+            ON REPEAT<span class="logo-dot">.</span>
             </a>
 
             <nav>
                 <a href="{% url 'home' %}">Журнал</a>
                 <a href="{% url 'collection' %}">Коллекция</a>
+                <a href="{% url 'guestbook' %}">Гостевая</a>
                 <a href="{% url 'about' %}">О блоге</a>
             </nav>
         </div>
@@ -31,10 +41,11 @@
 
     <footer>
         <div class="container">
-            <p>© 2026 ON REPEAT.</p>
-            <p>Music is personal.</p>
+            <p>© 2026 ON REPEAT</p>
+            <p>Dzhamal Balaev</p>
         </div>
     </footer>
 
+<script src="{% static 'js/effects.js' %}" defer></script>
 </body>
 </html>
