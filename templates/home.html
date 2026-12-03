@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}ON REPEAT — Музыкальный журнал{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <span class="eyebrow">Личный музыкальный дневник</span>
+
+    <h1>Life sounds better with music.</h1>
+
+    <p>
+        Музыкальные находки, впечатления от прослушивания
+        и записи, к которым хочется возвращаться.
+    </p>
+
+    <a class="button" href="{% url 'collection' %}">
+        Смотреть коллекцию
+    </a>
+</section>
+
+<section class="latest">
+    <h2>На повторе</h2>
+
+    <div class="album-grid">
+        {% for album in albums %}
+
+        <article class="album-card">
+            <a href="{% url 'post_detail' album.slug %}">
+    <img class="album-cover"
+         src="{% static album.cover %}"
+         alt="{{ album.title }}">
+</a>
+            <span class="eyebrow">
+                {{ album.genre }} · {{ album.year }}
+            </span>
+
+            <h2>{{ album.title }}</h2>
+            <p>{{ album.artist }}</p>
+
+            <div class="rating">
+                {{ album.rating }} / 10
+            </div>
+
+            <p>{{ album.review }}</p>
+
+            <a href="{% url 'post_detail' album.slug %}">
+                Читать рецензию →
+            </a>
+        </article>
+
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

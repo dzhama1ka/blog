@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}{{ album.title }} — ON REPEAT{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'collection' %}">
+    ← Вернуться к коллекции
+</a>
+
+<article class="album-review">
+<img class="review-cover"
+     src="{% static album.cover %}"
+     alt="{{ album.title }}">
+    <span class="eyebrow">
+        {{ album.genre }} · {{ album.year }}
+    </span>
+
+    <h1>{{ album.title }}</h1>
+
+    <h2>{{ album.artist }}</h2>
+
+    <div class="rating">
+        {{ album.rating }} / 10
+    </div>
+
+    <section>
+        <h2>Впечатления от прослушивания</h2>
+        <p>{{ album.review }}</p>
+    </section>
+
+    <section>
+        <h2>Любимые треки</h2>
+
+        <ol>
+            {% for track in album.tracks %}
+                <li>{{ track }}</li>
+            {% endfor %}
+        </ol>
+    </section>
+
+</article>
+
+{% endblock %}

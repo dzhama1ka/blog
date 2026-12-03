@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}Коллекция — ON REPEAT{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <span class="eyebrow">The listening archive</span>
+
+    <h1>Музыкальная коллекция</h1>
+
+    <p>Всё, что было услышано и оценено.</p>
+
+    <p>Всего альбомов: {{ album_count }}</p>
+</section>
+
+<section class="collection">
+
+    <table class="collection-table">
+        <thead>
+            <tr>
+                <th>Альбом</th>
+                <th>Исполнитель</th>
+                <th>Жанр</th>
+                <th>Год</th>
+                <th>Оценка</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for album in albums %}
+            <tr>
+                <td>
+                <a class="table-album"
+                   href="{% url 'post_detail' album.slug %}">
+
+                    <img src="{% static album.cover %}"
+                         alt="{{ album.title }}">
+
+                    <span>{{ album.title }}</span>
+                </a>
+            </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">Коллекция пока пуста.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</section>
+
+{% endblock %}

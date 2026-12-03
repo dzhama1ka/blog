@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}ON REPEAT{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <a class="logo" href="{% url 'home' %}">
+                ON REPEAT.
+            </a>
+
+            <nav>
+                <a href="{% url 'home' %}">Журнал</a>
+                <a href="{% url 'collection' %}">Коллекция</a>
+                <a href="{% url 'about' %}">О блоге</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 ON REPEAT.</p>
+            <p>Music is personal.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
